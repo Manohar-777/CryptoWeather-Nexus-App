@@ -1,11 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Add your Next.js config options here
-};
-
-module.exports = nextConfig;
-module.exports = {
+  // Enable standalone output for Docker deployments
+  output: 'standalone',
   eslint: {
     ignoreDuringBuilds: true,
   },
 };
+
+module.exports = nextConfig;

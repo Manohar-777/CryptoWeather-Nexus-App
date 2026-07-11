@@ -1,0 +1,32 @@
+# Prometheus Configuration — CryptoWeather Nexus SRE Stack
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - "alert_rules.yml"
+
+scrape_configs:
+  # ─── Application Metrics ───
+  - job_name: "cryptoweather-app"
+    metrics_path: "/api/metrics"
+    static_configs:
+      - targets: ["app:3000"]
+        labels:
+          service: "cryptoweather-nexus"
+          environment: "production"
+
+  # ─── Health Endpoint (Blackbox style) ───
+  - job_name: "cryptoweather-health"
+    metrics_path: "/api/health"
+    scrape_interval: 30s
+    static_configs:
+      - targets: ["app:3000"]
+        labels:
+          probe: "health-check"
+
+  # ─── Prometheus Self-Monitoring ───
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]

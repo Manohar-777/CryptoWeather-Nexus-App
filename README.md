@@ -1,32 +1,32 @@
 # 🚀 CryptoWeather Nexus
 
-![CryptoWeather Nexus](public/interface.png)
-
-## 🌟 Overview
-
-**CryptoWeather Nexus** is a powerful multi-page dashboard that combines **real-time weather updates**, **cryptocurrency tracking**, and **live notifications** via WebSockets. Built using **Next.js**, **React**, **Redux**, and **Tailwind CSS**, this app ensures a seamless and premium experience.
-
-🔗 **Live Demo:** [Smash here](https://skybitx.vercel.app/)  
+A multi-page dashboard combining **real-time weather updates**, **cryptocurrency tracking**, and **live notifications** via WebSockets. Built using **Next.js**, **React**, **Redux**, and **Tailwind CSS** with a full **SRE observability stack**.
 
 ---
 
-## 🚀 Features
+## 🌟 Features
 
 ### 📍 Weather Section
-- 🌤 Live weather updates for multiple cities (New York, London, Tokyo).
-- 📊 Displays temperature, humidity, and conditions.
+- 🌤 Live weather updates with auto-location detection
+- 📊 Displays temperature, humidity, wind speed, and conditions
+- 🔍 City search with real-time results
 
 ### 💰 Crypto Tracker
-- 🚀 Live tracking of Bitcoin, Ethereum, and other cryptocurrencies.
-- 📊 Displays market price, 24h changes, and market cap.
-- 🔴 WebSocket-based real-time price updates.
-- 📈 Historical pricing & extended metrics.
+- 🚀 Live tracking of Bitcoin, Ethereum, and 50+ cryptocurrencies
+- 📊 Market price, 24h changes, and sparkline charts
+- 🔴 WebSocket-based real-time price updates
+- 🔍 Search and filter cryptocurrencies
 
-
-### 🎨 Premium UI & Responsive Design
-- 🌐 Beautiful, modern **UI built with Tailwind CSS**.
-- 📱 Fully responsive across **mobile, tablet, and desktop**.
-- 🎭 Dark and light mode compatibility (optional).
+### 🔍 SRE Observability Features
+- 🏥 **Health Check API** (`/api/health`) — Structured health endpoint with dependency status for K8s probes and synthetic monitoring
+- 📊 **Prometheus Metrics** (`/api/metrics`) — Golden Signals metrics (latency, traffic, errors, saturation)
+- 🐳 **Containerized Deployment** — Multi-stage Dockerfile with health checks and non-root user
+- 📈 **Monitoring Stack** — Docker Compose with Prometheus + Grafana
+- 🚨 **Alert Rules** — Prometheus alerts aligned with SLO definitions
+- 📋 **SLI/SLO Definitions** — Formal service level objectives with error budget policy
+- 📖 **Incident Runbook** — Step-by-step triage guides for common failure scenarios
+- 🛡️ **Error Boundaries** — Graceful degradation with structured error logging
+- 📝 **Postmortem Template** — Blameless postmortem framework
 
 ---
 
@@ -34,109 +34,145 @@
 
 | Technology | Description |
 |------------|-------------|
-| **Next.js** | React-based framework for SSR/SSG |
-| **React** | Frontend library for UI |
-| **Redux** | State management with Thunk |
+| **Next.js 15** | React-based framework for SSR/SSG |
+| **React 18** | Frontend library for UI |
+| **Redux Toolkit** | State management |
 | **Tailwind CSS** | Modern styling |
+| **TypeScript** | Type safety |
+| **Docker** | Containerized deployment |
+| **Prometheus** | Metrics collection & alerting |
+| **Grafana** | Dashboards & visualization |
 | **WebSockets** | Real-time crypto price updates |
-| **OpenWeather API** | Live weather data |
 | **CoinGecko API** | Cryptocurrency market tracking |
-| **NewsData.io** | Fetches latest crypto news |
+| **WeatherAPI** | Live weather data |
 
 ---
 
-## 📦 Installation & Setup
+## 📦 Quick Start
 
-### 1️⃣ Clone the Repository
-
-```bash
-git clone https://github.com/Jayanth0124/crypto-weather-app.git
-cd crypto-weather-app
-```
-
-### 2️⃣ Install Dependencies
+### Development Mode
 
 ```bash
+git clone https://github.com/Manohar-777/CryptoWeather-Nexus-App.git
+cd CryptoWeather-Nexus-App
 npm install
-```
-
-### 3️⃣ Setup Environment Variables
-
-Create a `.env.local` file in the root directory and add:
-
-```
-NEXT_PUBLIC_WEATHER_API_KEY=your_openweather_api_key
-NEXT_PUBLIC_CRYPTO_API_KEY=your_coingecko_api_key
-NEXT_PUBLIC_NEWS_API_KEY=your_newsdata_api_key
-```
-
-### 4️⃣ Run the Development Server
-
-```bash
 npm run dev
 ```
 
-🌍 Open **http://localhost:3000** to view in your browser.
+🌍 Open **http://localhost:3000** in your browser.
 
----
-
-## 🚀 Deployment
-
-Easily deploy to **Vercel** or **Netlify**:
-
-### Deploy on **Vercel**
+### Docker Deployment (with Monitoring)
 
 ```bash
-vercel deploy
+docker compose up -d --build
 ```
 
-### Deploy on **Github**
+| Service | URL | Credentials |
+|---------|-----|-------------|
+| App | http://localhost:3000 | — |
+| Grafana | http://localhost:3001 | admin / admin123 |
+| Prometheus | http://localhost:9090 | — |
 
-```bash
-github deploy
+---
+
+## 🔍 SRE Endpoints
+
+| Endpoint | Purpose | Format |
+|----------|---------|--------|
+| `GET /api/health` | Health check with dependency status | JSON |
+| `GET /api/metrics` | Prometheus metrics | text/plain |
+
+### Health Check Response Example
+
+```json
+{
+  "status": "healthy",
+  "version": "1.0.0",
+  "uptime_seconds": 3600,
+  "dependencies": [
+    { "name": "CoinGecko API", "status": "healthy", "latency_ms": 120 },
+    { "name": "WeatherAPI", "status": "healthy", "latency_ms": 85 }
+  ],
+  "slo": {
+    "availability_target": "99.9%",
+    "latency_p99_target_ms": 500
+  }
+}
 ```
 
 ---
 
-## 🔥 Challenges & Solutions
+## 📋 SLO Summary
 
-### 🔄 WebSocket Handling  
-**Problem:** Managing real-time crypto price updates efficiently.  
-✅ **Solution:** Used **CoinCap WebSockets** to push live updates, reducing API calls.
+| SLO | Target | Error Budget |
+|-----|--------|-------------|
+| Availability | 99.9% | 43.2 min/month |
+| Latency (P99) | < 500ms | 1% of requests |
+| Error Rate | < 1% | 5-min sliding window |
 
-### ⚡ API Rate Limits  
-**Problem:** OpenWeather and CoinGecko APIs have request limits.  
-✅ **Solution:** Implemented **caching & debouncing** to optimize API usage.
-
-### 📱 Responsive UI  
-**Problem:** Designing a dashboard that works on all devices.  
-✅ **Solution:** Used **Tailwind CSS** for a **fully responsive, pixel-perfect** UI.
+Full definitions: [`docs/slo-definitions.md`](docs/slo-definitions.md)
 
 ---
 
-## 🎯 Future Enhancements
-✅ Advanced filtering for cryptocurrencies.  
-✅ Multi-theme support (Light/Dark mode).  
-✅ User authentication & profile customization.
+## 🚨 Alert Rules
+
+| Alert | Condition | Severity |
+|-------|-----------|----------|
+| `AppHealthCheckFailing` | Health endpoint unreachable for 2min | Critical |
+| `HighErrorRate` | 5xx rate > 1% for 5min | Warning |
+| `HighP99Latency` | P99 > 500ms for 5min | Warning |
+| `HighMemoryUsage` | Heap > 85% for 5min | Warning |
+
+Full rules: [`monitoring/prometheus/alert_rules.yml`](monitoring/prometheus/alert_rules.yml)
+
+---
+
+## 📖 Documentation
+
+| Document | Description |
+|----------|-------------|
+| [`docs/slo-definitions.md`](docs/slo-definitions.md) | SLI/SLO definitions, error budget policy, Golden Signals mapping |
+| [`docs/runbook.md`](docs/runbook.md) | Incident response procedures for common failure scenarios |
+
+---
+
+## 🏗️ Architecture
+
+```
+┌─────────────────────────────────────────────────────┐
+│                    Browser / Client                  │
+│  ┌──────────────┐  ┌──────────────┐  ┌───────────┐  │
+│  │ CryptoSection│  │WeatherSection│  │  ErrorBound│  │
+│  │  (CoinGecko) │  │ (WeatherAPI) │  │   ary      │  │
+│  └──────┬───────┘  └──────┬───────┘  └───────────┘  │
+└─────────┼─────────────────┼─────────────────────────┘
+          │                 │
+    ┌─────▼─────────────────▼─────┐
+    │     Next.js App Server       │
+    │  ┌──────────┐ ┌───────────┐  │
+    │  │/api/health│ │/api/metrics│ │
+    │  └──────────┘ └───────────┘  │
+    └──────────┬──────────────────┘
+               │
+    ┌──────────▼──────────────────┐
+    │     Prometheus (Scraper)     │
+    │  ┌────────────────────────┐  │
+    │  │    Alert Rules (SLO)   │  │
+    │  └────────────────────────┘  │
+    └──────────┬──────────────────┘
+               │
+    ┌──────────▼──────────────────┐
+    │   Grafana (Dashboards)       │
+    └─────────────────────────────┘
+```
 
 ---
 
 ## 🤝 Contributing
 
-We welcome contributions! Follow these steps:
-
-1. **Fork** the repo.
-2. Create a **feature branch**: `git checkout -b feature-name`.
-3. Commit and **push** your changes.
-4. Open a **pull request**.
+1. **Fork** the repo
+2. Create a **feature branch**: `git checkout -b feature-name`
+3. Commit and **push** your changes
+4. Open a **pull request**
 
 ⭐ If you like this project, **please give it a star!** ⭐
-
----
-
-## 📩 Contact
-
-💬 **Author:** Donavalli Jayanth  
-📧 **Email:** [jayanthdonavalli0124@gmail.com](mailto:jayanthdonavalli0124@gmail.com)  
-🌐 **Portfolio:** [jayanth.xyz](https://www.jayanth.xyz)
-

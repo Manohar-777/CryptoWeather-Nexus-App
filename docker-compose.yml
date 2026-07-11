@@ -1,0 +1,71 @@
+version: '3.8'
+
+# ═══════════════════════════════════════
+# CryptoWeather Nexus — SRE Monitoring Stack
+# ═══════════════════════════════════════
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  prometheus_data: {}
+  grafana_data: {}
+
+services:
+  # ─────────────────────────────────────
+  # APPLICATION
+  # ─────────────────────────────────────
+  app:
+    build: .
+    container_name: cryptoweather-app
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - APP_VERSION=1.0.0
+      - NEXT_PUBLIC_WEATHER_API_KEY=${NEXT_PUBLIC_WEATHER_API_KEY:-}
+      - NEXT_PUBLIC_CRYPTO_API_KEY=${NEXT_PUBLIC_CRYPTO_API_KEY:-}
+      - NEXT_PUBLIC_NEWS_API_KEY=${NEXT_PUBLIC_NEWS_API_KEY:-}
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  # ─────────────────────────────────────
+  # MONITORING: Prometheus
+  # ─────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.retention.time=7d'
+      - '--web.enable-lifecycle'
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  # ─────────────────────────────────────
+  # MONITORING: Grafana
+  # ─────────────────────────────────────
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin123
+    volumes:
+      - grafana_data:/var/lib/grafana
+    networks:
+      - app-network
+    depends_on:
+      - prometheus
+    restart: unless-stopped
