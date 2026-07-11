@@ -17,6 +17,15 @@ type WeatherData = {
   icon: string;
 };
 
+type OpenMeteoResponse = {
+  current: {
+    temperature_2m: number;
+    relative_humidity_2m: number;
+    wind_speed_10m: number;
+    weather_code: number;
+  };
+};
+
 // Map WMO weather codes to descriptions and icons
 function getWeatherInfo(code: number): { text: string; icon: string } {
   const weatherMap: Record<number, { text: string; icon: string }> = {
@@ -69,7 +78,7 @@ export default function WeatherSection() {
     setLoading(true);
     setError(false);
     try {
-      const response = await axios.get(
+      const response = await axios.get<OpenMeteoResponse>(
         `https://api.open-meteo.com/v1/forecast`,
         {
           params: {
