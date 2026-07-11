@@ -34,27 +34,6 @@ export default function RootLayout({
 
         {/* Main Content */}
         <main className="flex-grow">{children}</main>
-
-        {/* Footer */}
-        <footer
-          className="bg-secondary text-center py-4 mx-6 mb-6 rounded-2xl 
-          shadow-[6px_6px_12px_rgba(0,0,0,0.2),_-6px_-6px_12px_rgba(255,255,255,0.1)] 
-          border border-white/10 transition-all 
-          hover:shadow-[8px_8px_16px_rgba(0,0,0,0.3),_-8px_-8px_16px_rgba(255,255,255,0.1)]
-          hover:scale-105 duration-300"
-        >
-          <span className="text-gray-300">
-            Designed by{" "}
-            <a
-              href="https://www.jayanth.xyz"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-400 hover:text-blue-600 transition-all font-semibold"
-            >
-              Donavalli Jayanth
-            </a>
-          </span>
-        </footer>
       </body>
     </html>
   );
