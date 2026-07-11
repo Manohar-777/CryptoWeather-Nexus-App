@@ -58,8 +58,8 @@ export async function GET() {
       'https://api.coingecko.com/api/v3/ping'
     ),
     checkExternalAPI(
-      'WeatherAPI',
-      'https://api.weatherapi.com/v1/current.json?key=test&q=London',
+      'Open-Meteo API',
+      'https://api.open-meteo.com/v1/forecast?latitude=0&longitude=0&current=temperature_2m',
     ),
   ]);
 
